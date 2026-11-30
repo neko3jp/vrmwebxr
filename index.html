@@ -29,7 +29,7 @@ a{color:var(--c1)}
 :focus-visible{outline:3px solid var(--c2);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header.hero{padding:56px 0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
-h1{font-size:clamp(30px,5.2vw,52px);line-height:1.2;margin:0 0 16px;font-weight:900;letter-spacing:-.01em}
+h1{font-size:clamp(22px,3.6vw,32px);line-height:1.3;margin:0 0 10px;font-weight:900;letter-spacing:-.01em}
 .lead{color:var(--sub);margin:0 0 8px;max-width:34em}
 .venn{width:100%;height:auto}
 .venn circle{mix-blend-mode:multiply;opacity:.5}
@@ -74,17 +74,34 @@ button.copy:hover{background:var(--c2);color:var(--bg)}
 footer{padding:32px 0 48px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:720px){header.hero{grid-template-columns:1fr;padding-top:32px}.facts{grid-template-columns:1fr}.work{grid-template-columns:1fr}.links{flex-direction:row;flex-wrap:wrap}.btn{flex:1 1 140px}}
 @media (prefers-reduced-motion:no-preference){.venn .core{animation:pulse 3s ease-in-out infinite;transform-origin:200px 150px}@keyframes pulse{50%{transform:scale(1.08)}}}
+header.top{padding:28px 0 4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tabbtn{font:inherit;font-size:14px;font-weight:700;padding:6px 16px;border-radius:999px;border:2px solid var(--c1);background:transparent;color:var(--c1);cursor:pointer}
+.tabbtn:hover{background:var(--line)}
+.tabbtn[aria-expanded="true"]{background:var(--c1);color:#fff}
+.panel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.panel[hidden]{display:none}
+.panel .fact{background:var(--bg)}
+.panel .lead{margin:0 0 8px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+section.first{padding-top:20px}
+@media (max-width:720px){.about{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hero">
-<div>
-<h1>ブラウザだけで、<br>VRアバター体験を。</h1>
+<header class="top">
+<h1>VRM × WebXR × WebGPU ブラウザVR作品集</h1>
+<div><span class="tag t-vrm">VRM</span><span class="tag t-xr">WebXR</span><span class="tag t-gpu">WebGPU</span><span class="tag t-vd">Virtual Desktop + SteamVR</span><span class="tag t-hand">ハンドトラッキング</span></div>
+<nav class="tabs" aria-label="説明">
+<button class="tabbtn" type="button" aria-expanded="false" aria-controls="p-about">このページについて</button>
+<button class="tabbtn" type="button" aria-expanded="false" aria-controls="p-combo">組み合わせの説明</button>
+<button class="tabbtn" type="button" aria-expanded="false" aria-controls="p-tags">タグの説明</button>
+</nav>
+<div class="panel" id="p-about" hidden><div class="about"><div>
 <p class="lead">VRM、WebXR、WebGPU、Virtual Desktop + SteamVR。この4つすべてに対応したVRページは、ほとんどありません。だから作りました。</p>
 <p class="lead">PCVR向けです。一部の作品はQuest 3のブラウザでも動きます。各ページについて、スマホでの表示は想定していません。</p>
 <p class="lead">すべての作品がハンドトラッキングにも対応しています。</p>
-<div><span class="tag t-vrm">VRM</span><span class="tag t-xr">WebXR</span><span class="tag t-gpu">WebGPU</span><span class="tag t-vd">Virtual Desktop + SteamVR</span><span class="tag t-hand">ハンドトラッキング</span></div>
 </div>
 <svg class="venn" viewBox="0 0 400 300" role="img" aria-label="VRM、WebXR、WebGPU、Virtual Desktop + SteamVR の4つが重なる中心に、このページの作品がある図">
 <circle cx="150" cy="110" r="88" fill="var(--c3)"/>
@@ -97,11 +114,8 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px;border-top:1px solid 
 <text x="297" y="222" font-size="13" text-anchor="middle">Virtual Desktop</text>
 <text x="297" y="239" font-size="13" text-anchor="middle">+ SteamVR</text>
 <g class="core"><circle cx="200" cy="150" r="30" fill="var(--bg)" style="mix-blend-mode:normal;opacity:.92"/><text x="200" y="156" font-size="16" text-anchor="middle">ここ</text></g>
-</svg>
-</header>
-
-<section>
-<h2>それぞれの組み合わせについて</h2>
+</svg></div></div>
+<div class="panel" id="p-combo" hidden>
 <p class="note">ほかのページでは難しいところを、ここでは解決しています。</p>
 <div class="facts">
 <div class="fact"><h3><span class="tag t-vrm">VRM</span>+<span class="tag t-xr" style="margin-left:4px">WebXR</span></h3><p>VR対応のWebXRページは多くありますが、アバターとして使えるものはほとんどありません。このページの作品は使えます。</p></div>
@@ -110,11 +124,19 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:14px;border-top:1px solid 
 <code id="flag">chrome://flags/#webxr-webgpu-binding</code><br>
 <button class="copy" id="copyBtn" type="button">URLをコピー</button></div>
 </div>
-</section>
+<div class="fact" style="margin-top:16px"><h3>PC-VRについて</h3>
+<p>PCのブラウザでVRを使えるようにするには、さまざまな環境や設定が関係していて、ここでは簡単に説明しきれません。</p>
+<p style="margin-top:6px">VRボタンが押せないときは、まずWebXRの公式サンプルを表示できることを目指してみてください。</p>
+<p style="margin-top:6px"><a href="https://immersive-web.github.io/webxr-samples/" target="_blank" rel="noopener">https://immersive-web.github.io/webxr-samples/</a></p></div>
+</div>
+<div class="panel" id="p-tags" hidden>
+<div style="display:grid;gap:6px;margin:0"><div><span class="tag t-vrm">VRM</span> VRMファイルをドラッグ＆ドロップして、VR上でアバターとして着用できます。</div><div><span class="tag t-warn">Quest3ブラウザ非推奨</span> VRじゃないブラウザ画面のAbyssal Gardenが重い、VRでは固まる。</div><div><span class="tag t-only">WebGPU専用</span> WebGLへのフォールバックがなく、WebGPUに対応した環境でのみ動きます。</div></div>
+</div>
+</header>
 
-<section>
-<h2>作品</h2>
-<div style="display:grid;gap:6px;margin:0 0 20px"><div><span class="tag t-vrm">VRM</span> VRMファイルをドラッグ＆ドロップして、VR上でアバターとして着用できます。</div><div><span class="tag t-warn">Quest3ブラウザ非推奨</span> VRじゃないブラウザ画面のAbyssal Gardenが重い、VRでは固まる。</div><div><span class="tag t-only">WebGPU専用</span> WebGLへのフォールバックがなく、WebGPUに対応した環境でのみ動きます。</div></div>
+
+
+<section class="first">
 <ul class="works" id="works"></ul>
 </section>
 
@@ -157,6 +179,12 @@ var b=this,t=document.getElementById("flag").textContent;
 try{navigator.clipboard.writeText(t).then(function(){b.textContent=tr("コピーしました")},function(){b.textContent=tr("コピーできませんでした")})}catch(e){b.textContent=tr("コピーできませんでした")}
 setTimeout(function(){b.textContent=tr("URLをコピー")},2000);
 });
+var tb=document.querySelectorAll(".tabbtn");
+tb.forEach(function(b){b.addEventListener("click",function(){
+var open=b.getAttribute("aria-expanded")==="true";
+tb.forEach(function(o){o.setAttribute("aria-expanded","false");document.getElementById(o.getAttribute("aria-controls")).hidden=true});
+if(!open){b.setAttribute("aria-expanded","true");document.getElementById(b.getAttribute("aria-controls")).hidden=false}
+})});
 var L=(navigator.languages&&navigator.languages[0])||navigator.language||"ja";
 var EN=!/^ja/i.test(L);
 var D={
@@ -175,6 +203,12 @@ var D={
 "URLをコピー":"Copy URL","コピーしました":"Copied","コピーできませんでした":"Could not copy",
 "作品":"Works","ハンドトラッキング":"Hand tracking",
 "WebGPU専用":"WebGPU only",
+"このページについて":"About this page",
+"組み合わせの説明":"Combinations explained",
+"タグの説明":"Tag guide",
+"PC-VRについて":"About PC VR",
+"PCのブラウザでVRを使えるようにするには、さまざまな環境や設定が関係していて、ここでは簡単に説明しきれません。":"Getting VR to work in a PC browser involves many different environments and settings, which are hard to explain briefly here.",
+"VRボタンが押せないときは、まずWebXRの公式サンプルを表示できることを目指してみてください。":"If the VR button cannot be pressed, first try to get the official WebXR samples to display.",
 "WebGPUの導入がしやすいです。":"Easy to get started with WebGPU.",
 "WebGLへのフォールバックがなく、WebGPUに対応した環境でのみ動きます。":"No WebGL fallback: it only runs in environments that support WebGPU.",
 "すべての作品がハンドトラッキングにも対応しています。":"Every work also supports hand tracking.",
